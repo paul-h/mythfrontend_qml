@@ -1013,6 +1013,7 @@ BaseScreen
     function feedSourceLoaded()
     {
         playerLayout.mediaPlayer1.bookmark = bookmark;
+        playerLayout.mediaPlayer1.saveBookmark = saveBookmark;
         playerLayout.mediaPlayer1.play();
     }
 }
