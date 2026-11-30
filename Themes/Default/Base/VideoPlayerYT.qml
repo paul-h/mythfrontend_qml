@@ -101,7 +101,7 @@ Item
             }
         }
 
-        onJavaScriptConsoleMessage:
+        onJavaScriptConsoleMessage:  message =>
         {
             log.debug(Verbose.PLAYBACK, "VideoPlayerYT JS: " + message);
         }
