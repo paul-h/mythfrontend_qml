@@ -47,7 +47,7 @@ Rectangle
             else
                 index++;
 
-            return folderModel.get(rlist[index], "fileURL");
+            return folderModel.get(rlist[index], "fileUrl");
         }
 
         // Fisher-Yates shuffle algorithm.
@@ -89,7 +89,7 @@ Rectangle
 
                 shuffleList();
                 img1.item.asynchronous = false
-                img1.item.source = folderModel.get(rlist[index], "fileURL")
+                img1.item.source = folderModel.get(rlist[index], "fileUrl")
                 img1.item.fadein();
                 img2.item.loadNextSlide();
                 img1.item.asynchronous = true;
