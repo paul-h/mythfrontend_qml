@@ -173,8 +173,6 @@ BaseScreen
             Item
             {
                 id: delegate
-                property bool isOpen: opened
-                property string iconURL: icon
 
                 x: xscale(5)
                 y: yscale(5)
@@ -185,7 +183,18 @@ BaseScreen
                     id: image
                     anchors.fill: parent
                     opacity: 1.0
-                    source: delegate.iconURL
+                    source: icon
+                }
+                Image
+                {
+                    id: bookmarkIcon
+                    x: xscale(5)
+                    y: delegate.height - yscale(30)
+                    width: xscale(25)
+                    height: yscale(25)
+                    visible: (bookmark > 0)
+                    opacity: 1.0
+                    source: mythUtils.findThemeFile("images/bookmark.png")
                 }
                 Image
                 {
@@ -200,7 +209,7 @@ BaseScreen
                         origin.x: 0
                         origin.y: calwindow.height / 2
                         axis { x: 0; y: 1; z: 0 }
-                        angle: delegate.isOpen ? -90 : 0
+                        angle: opened ? -90 : 0
                         Behavior on angle
                         {
                             NumberAnimation
@@ -209,7 +218,7 @@ BaseScreen
                                 duration: 1500
                                 onRunningChanged:
                                 {
-                                    if (!running && delegate.isOpen)
+                                    if (!running && opened)
                                         showPlayDialog();
 
                                     if (running)
@@ -270,6 +279,11 @@ BaseScreen
                     dbUtils.setSetting("Advent" + calendarModel.calendarIndex + "Day" + i, settings.hostName,  "closed");
                 }
             }
+            else if (itemText == "Clear Bookmark")
+            {
+                dbUtils.deleteVideoBookmark(calendarModel.model.get(calendarGrid.currentIndex).url);
+                calendarModel.model.get(calendarGrid.currentIndex).bookmark = 0;
+            }
             else if (itemData !== "")
             {
                 calendarModel.calendarIndex = itemData;
@@ -312,7 +326,10 @@ BaseScreen
             dbUtils.setSetting("Advent" + calendarModel.calendarIndex + "Day" + calendarGrid.currentIndex, settings.hostName,  "opened");
             calendarGrid.focus = true;
             playerSources.adhocList = calendarGrid.model;
-            stack.push(Qt.resolvedUrl("InternalPlayer.qml"), {defaultFeedSource:  "Advent Calendar", defaultFilter:  "", defaultCurrentFeed: calendarGrid.currentIndex, exitOnPlaybackEnded: true, bookmark: 0});
+
+            var item = stack.push(Qt.resolvedUrl("InternalPlayer.qml"), {defaultFeedSource:  "Advent Calendar", defaultFilter:  "", defaultCurrentFeed: calendarGrid.currentIndex,
+                                  exitOnPlaybackEnded: true, bookmark: 0, saveBookmark: true});
+            item.screenClosed.connect(handleScreenClosed);
         }
         onPlayFrom:
         {
@@ -320,7 +337,10 @@ BaseScreen
             dbUtils.setSetting("Advent" + calendarModel.calendarIndex + "Day" + calendarGrid.currentIndex, settings.hostName,  "opened");
             calendarGrid.focus = true;
             playerSources.adhocList = calendarGrid.model;
-            stack.push(Qt.resolvedUrl("InternalPlayer.qml"), {defaultFeedSource:  "Advent Calendar", defaultFilter:  "", defaultCurrentFeed: calendarGrid.currentIndex, exitOnPlaybackEnded: true, bookmark: bookmark});
+
+            var item = stack.push(Qt.resolvedUrl("InternalPlayer.qml"), {defaultFeedSource:  "Advent Calendar", defaultFilter:  "", defaultCurrentFeed: calendarGrid.currentIndex,
+                                  exitOnPlaybackEnded: true, bookmark: bookmark, saveBookmark: true});
+            item.screenClosed.connect(handleScreenClosed);
         }
         onCancelled:
         {
@@ -358,6 +378,9 @@ BaseScreen
 
         popupMenu.addMenuItem("", "Close All Windows");
 
+        if (dbUtils.getVideoBookmark(calendarModel.model.get(calendarGrid.currentIndex).url))
+            popupMenu.addMenuItem("", "Clear Bookmark");
+
         popupMenu.show();
     }
 
@@ -383,7 +406,7 @@ BaseScreen
             playDialog.title = "Day " + day.day;
             playDialog.message = day.title +  "\nDuration: " + day.duration;
             playDialog.image =  day.icon;
-            playDialog.bookmark = dbUtils.getVideoBookmark(calendarModel.model.get(calendarGrid.currentIndex).url);;
+            playDialog.bookmark = dbUtils.getVideoBookmark(calendarModel.model.get(calendarGrid.currentIndex).url);
             playDialog.show(calendarGrid);
         }
     }
@@ -416,5 +439,11 @@ BaseScreen
         closeSound.play();
         calendarModel.model.get(calendarGrid.currentIndex).opened = false;
         footer.redText = "Open Window";
+    }
+
+    function handleScreenClosed()
+    {
+        var bookmark = dbUtils.getVideoBookmark(calendarModel.model.get(calendarGrid.currentIndex).url);
+        calendarModel.model.get(calendarGrid.currentIndex).bookmark = bookmark;
     }
 }
