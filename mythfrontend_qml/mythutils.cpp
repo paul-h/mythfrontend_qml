@@ -241,6 +241,16 @@ bool MythUtils::sendKeyEvent(QObject *obj, int keyCode, Qt::KeyboardModifiers mo
     return true;
 }
 
+void MythUtils::mouseHide(void)
+{
+    qApp->setOverrideCursor(QCursor(Qt::BlankCursor));
+}
+
+void MythUtils::mouseShow(void)
+{
+    qApp->setOverrideCursor(QCursor(Qt::ArrowCursor));
+}
+
 QPoint MythUtils::getMousePos(void)
 {
     return QCursor::pos();
