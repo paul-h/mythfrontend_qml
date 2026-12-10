@@ -76,6 +76,8 @@ int main(int argc, char *argv[])
 
     QGuiApplication *app = new QApplication(argc, argv);
 
+    app->setOverrideCursor(QCursor(Qt::BlankCursor));
+
     QCoreApplication::setApplicationName("mythfrontend_qml");
     QCoreApplication::setApplicationVersion(APP_VERSION);
 

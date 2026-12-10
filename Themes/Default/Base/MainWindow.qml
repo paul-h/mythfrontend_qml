@@ -54,6 +54,9 @@ Window
     property bool _savedShowVideo: false
     property bool _savedShowSlideShow: false;
 
+    property point lastMousePosition: Qt.point(0, 0)
+    property real movementThreshold: 5 // Minimal movement to register activity
+
     // save these so we don't have to keep looking for them
     property string _defaultCoverArt: mythUtils.findThemeFile("images/grid_noimage.png");
     property string _defaultNoImage: mythUtils.findThemeFile("images/no_image.png");
@@ -76,20 +79,7 @@ Window
     {
         target: eventListener
         function onKeyPressed() { idleTimer.restart(); }
-        function onMouseMoved()
-        {
-            if (mouseArea.showMouse)
-            {
-                if (mouseArea.autoHide)
-                    mouseTimer.restart();
-
-                if (mouseArea.cursorShape === Qt.BlankCursor)
-                    mouseArea.cursorShape = Qt.ArrowCursor;
-
-                 mouseArea.oldX = mouseArea.mouseX;
-                 mouseArea.oldY =mouseArea.mouseY;
-            }
-        }
+        function onMouseMoved(x, y) { checkMovement(x, y); }
     }
 
     Download
@@ -311,14 +301,7 @@ Window
     {
         id: mouseMoveTimer
         interval: 2000; running: true; repeat: false
-        onTriggered:
-        {
-            // wiggle the mouse to force it to timeout and auto hide itself
-            var pos =  mythUtils.getMousePos();
-            mythUtils.mouseMove(pos.x + 1, pos.y + 1);
-
-            screenBackground.screenSaverMode = false
-        }
+        onTriggered: screenBackground.screenSaverMode = false
     }
 
     Timer
@@ -375,33 +358,6 @@ Window
                 tickerProcess.start(settings.sharePath.replace("file://", "") + "/qml/Scripts/ticker-grabber.py", [settings.configPath + "ticker.xml"]);
                 loadTheme();
             }
-        }
-
-        MouseArea
-        {
-            id: mouseArea
-
-            property bool showMouse: true;
-            property bool autoHide: true;
-
-            property int oldX: 0
-            property int oldY: 0
-
-            anchors.fill: parent
-            enabled: true;
-            cursorShape: Qt.BlankCursor
-            hoverEnabled: true
-            preventStealing: true
-            propagateComposedEvents: true
-
-            onShowMouseChanged: if (showMouse) cursorShape = Qt.ArrowCursor; else cursorShape = Qt.BlankCursor;
-            onAutoHideChanged: mouseTimer.stop();
-
-            onClicked: mouse => mouse.accepted = false;
-            onPressed: mouse => mouse.accepted = false;
-            onReleased: mouse => mouse.accepted = false;
-            onDoubleClicked: mouse => mouse.accepted = false;
-            onPressAndHold: mouse => mouse.accepted = false;
         }
 
         StackView
@@ -616,21 +572,38 @@ Window
 
     Timer
     {
-        id: mouseTimer
-        interval: 3000; running: true; repeat: true
-        onTriggered:
+        id: inactivityTimer
+        interval: 3000
+        running: true
+        repeat: false
+        onTriggered: hideMouse()
+    }
+
+    function checkMovement(x, y)
+    {
+        var dx = Math.abs(x - lastMousePosition.x);
+        var dy = Math.abs(y - lastMousePosition.y);
+        if (dx > movementThreshold || dy > movementThreshold)
         {
-            if (mouseArea.mouseX === mouseArea.oldX || mouseArea.mouseY === mouseArea.oldY)
-            {
-                stop();
-                mouseArea.cursorShape = Qt.BlankCursor;
-            }
+            resetTimer();
+            lastMousePosition = Qt.point(x, y);
         }
     }
 
-    function showMouse(show)
+    function resetTimer()
     {
-        mouseArea.showMouse = show;
+        inactivityTimer.restart();
+        showMouse();
+    }
+
+    function hideMouse()
+    {
+        mythUtils.mouseHide();
+    }
+
+    function showMouse()
+    {
+        mythUtils.mouseShow();
     }
 
     function mouseMove(x, y)
