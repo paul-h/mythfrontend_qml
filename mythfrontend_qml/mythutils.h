@@ -26,6 +26,8 @@ class MythUtils : public QObject
     Q_INVOKABLE QString formatDate(const QDateTime &dateTime);
     Q_INVOKABLE QString replaceHtmlChar(const QString &orig);
     Q_INVOKABLE bool sendKeyEvent(QObject *obj, int keyCode, Qt::KeyboardModifiers modifiers = Qt::NoModifier);
+    Q_INVOKABLE void mouseHide(void);
+    Q_INVOKABLE void mouseShow(void);
     Q_INVOKABLE void mouseMove(int x, int y);
     Q_INVOKABLE bool mouseLeftClick(QObject *obj, int x, int y);
     Q_INVOKABLE bool mouseLeftDoubleClick(QObject *obj, int x, int y);
