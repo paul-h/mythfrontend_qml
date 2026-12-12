@@ -5,7 +5,7 @@ ListModel
 {
     id: mainMenu
     property string logo: "title/title_tv.png"
-    property string title: "MythTV Launcher"
+    property string title: "MythQML Launcher"
 
     ListElement
     {
@@ -13,13 +13,6 @@ ListModel
         loaderSource: "External Program"
         waterMark: "watermark/qml_frontend.png"
         exec: "mythfrontend_qml"
-    }
-    ListElement
-    {
-        menutext: "Legacy Frontend"
-        loaderSource: "External Program"
-        waterMark: "watermark/legacy_frontend.png"
-        exec: "mythfrontend"
     }
     ListElement
     {

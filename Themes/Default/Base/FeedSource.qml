@@ -20,10 +20,6 @@ Item
     property string category: ""
     property string sort: "title"
 
-    // Live TV
-    property alias sourceId: channelsModel.sourceId
-    property alias channelGroupId: channelsModel.channelGroupId
-
     // Webcams/WebVideos
     property int webcamListIndex: 0
     property int webvideoListIndex: 0
@@ -66,15 +62,11 @@ Item
         {
             var filter = "";
 
-            if (feedName === "Live TV")
-                switchToLiveTV(filter, currFeed);
-            else if (feedName === "Webcams")
+            if (feedName === "Webcams")
                 filter = webcamListIndex + "," + category + "," + sort;
             else if (feedName === "Web Videos")
                 filter = webvideoListIndex + "," + category + "," + sort;
             else if (feedName === "Videos")
-                filter = ""
-            else if (feedName === "Recordings")
                 filter = ""
             else if (feedName === "ZoneMinder Cameras")
                 filter = ""
@@ -337,12 +329,6 @@ Item
         RoleSorter { roleName: "title" }
     ]
 
-    ChannelsModel
-    {
-        id: channelsModel
-        groupByCallsign: true;
-    }
-
     SortFilterProxyModel
     {
         id: feedProxyModel
@@ -352,16 +338,12 @@ Item
     {
         _switchingFeed = true;
 
-        if (feed === "Live TV")
-            switchToLiveTV(filter, currFeed);
-        else if (feed === "Webcams")
+        if (feed === "Webcams")
             switchToWebcams(filter, currFeed);
         else if (feed === "Web Videos")
             switchToWebvideos(filter, currFeed);
         else if (feed === "Videos")
             switchToVideos(filter, currFeed);
-        else if (feed === "Recordings")
-            switchToRecordings(filter, currFeed);
         else if (feed === "ZoneMinder Cameras")
             switchToZMCameras(filter, currFeed);
         else if (feed === "Adhoc")
@@ -376,45 +358,6 @@ Item
             log.error(Verbose.PLAYBACK, "FeedSource: switchToFeed Error - unknown feed: " + feed);
 
         _switchingFeed = false;
-    }
-
-    function switchToLiveTV(filterList, currFeed)
-    {
-        log.debug(Verbose.PLAYBACK, "FeedSource: switchToLiveTV - filterList: " + filterList + ", currFeed: " + currFeed )
-
-        feedName = "Live TV";
-        currentFeed = currFeed;
-        currentFilter = filterList;
-
-        var list = filterList.split(",");
-        var channelGroupId = -1;
-        var sourceId = -1;
-
-        if (list.length === 2)
-        {
-            sourceId = list[0];
-            channelGroupId = list[1];
-        }
-
-        channelsModel.sourceId = parseInt(sourceId, 10);
-        channelsModel.channelGroupId = parseInt(channelGroupId, 10);
-
-        filters = [];
-        sorters = [];
-
-        if (feedList.sourceModel !== channelsModel.model)
-        {
-            if (feedList.sourceModel && feedList.sourceModel.loadingStatus)
-                feedList.sourceModel.loadingStatus.disconnect(handleModelStatusChange);
-
-            feedList.sourceModel = channelsModel.model;
-            channelsModel.loadingStatus.connect(handleModelStatusChange);
-        }
-    }
-
-    function switchToRecordings(category, currFeed)
-    {
-        // FIXME:
     }
 
     function switchToWebcams(filterList, currFeed)

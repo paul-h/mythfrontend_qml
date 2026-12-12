@@ -43,10 +43,10 @@ QString MythUtils::findThemeFile(const QString &fileName)
     }
 
     // look in the default theme
-    if (QFile::exists(gContext->m_settings->sharePath().remove("file://") + "qml/Themes/Default/" + fileName))
+    if (QFile::exists(gContext->m_settings->sharePath().remove("file://") + "Themes/Default/" + fileName))
     {
-        gContext->m_logger->debug(Verbose::FILE, QString("MythUtils::findThemeFile: is in default theme - Result is: '%1'").arg(gContext->m_settings->sharePath() + "qml/Themes/Default/" + fileName));
-        return gContext->m_settings->sharePath() + "qml/Themes/Default/" + fileName;
+        gContext->m_logger->debug(Verbose::FILE, QString("MythUtils::findThemeFile: is in default theme - Result is: '%1'").arg(gContext->m_settings->sharePath() + "Themes/Default/" + fileName));
+        return gContext->m_settings->sharePath() + "Themes/Default/" + fileName;
     }
 
     // not found

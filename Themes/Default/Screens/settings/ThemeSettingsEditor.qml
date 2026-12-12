@@ -187,7 +187,7 @@ BaseScreen
         settings.mythQLayout = mythQLayoutCheck.checked;
 
         // update the theme path and reload the theme
-        settings.qmlPath = settings.sharePath + "qml/Themes/" + settings.themeName + "/";
+        settings.qmlPath = settings.sharePath + "Themes/" + settings.themeName + "/";
         loadTheme();
 
         // since we can't control when a screen will get detroyed set a flag telling each screen not to restore any showing flags

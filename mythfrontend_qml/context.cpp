@@ -164,8 +164,8 @@ bool Context::init()
     m_urlInterceptor->setTheme(theme);
     m_engine->setUrlInterceptor(m_urlInterceptor);
 
-    m_engine->addImportPath(QString(SHAREPATH) + "qml/Themes/Default");
-    m_engine->addImportPath(QString(SHAREPATH) + "qml");
+    m_engine->addImportPath(QString(SHAREPATH) + "Themes/Default");
+    m_engine->addImportPath(QString(SHAREPATH));
 
     return true;
 }

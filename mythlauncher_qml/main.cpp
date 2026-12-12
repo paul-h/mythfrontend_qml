@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
     if (frontend != "")
         gContext->m_engine->setInitialProperties({{"showFrontend", QVariant::fromValue(frontend)}});
 
-    gContext->m_engine->load(QUrl(QString(SHAREPATH) + "qml/launcher.qml"));
+    gContext->m_engine->load(QUrl(QString(SHAREPATH) + "launcher.qml"));
 
     app->exec();
 

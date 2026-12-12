@@ -2,7 +2,7 @@
 #include <QObject>
 
 // this is where we find all our qml files etc.
-#define SHAREPATH "file:///usr/share/mythtv/"
+#define SHAREPATH "file:///usr/share/mythqml/"
 
 class Settings : public QObject
 {

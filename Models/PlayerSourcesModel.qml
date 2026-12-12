@@ -9,8 +9,6 @@ Item
     id: playerSources
 
     // feed lists
-    property var channelList: channelsModel
-    property var videosList: videosModel
     property var webcamList: webcamModel
     property var webvideoList: webvideoModel
     property var zmCameraList: zmMonitorsModel
@@ -20,18 +18,11 @@ Item
     property var tivoNowShowingList: tivoNowShowing
     property var youtubeSubsList: youtubeSubsModel
     property var youtubeFeedList: youtubeFeedModel
-    property var recordingsList: recordingsModel
     property var browserBookmarksList: browserBookmarkModel
     property var videoFilesList: videoFilesModel
     property var radioStreamList: radioBrowserModel
     property var mediaItemsList: mediaItemsModel
     property var fileBrowserList: fileBrowserModel
-
-    // live tv
-    property var videoSourceList: videoSourceModel
-
-    // program guide
-    property alias channelGroups: channelGroupsModel
 
     // webvideo
     property string webvideoFilterCategory
@@ -76,54 +67,7 @@ Item
         RoleSorter { roleName: "id" }
     ]
 
-    /* ----------------------------------------------- MythTV Channels --------------------------------------------------- */
-    SortFilterProxyModel
-    {
-        id: channelsProxyModel
-
-        property int sourceId: 6
-
-        sourceModel: channelsModel.model
-        filters:
-        [
-            ValueFilter
-            {
-                roleName: "SourceId"
-                value: channelsProxyModel.sourceId
-            }
-        ]
-    }
-
-    property list<QtObject> chanNumSorter:
-    [
-        RoleSorter { roleName: "ChanNum"; ascendingOrder: true}
-    ]
-
-    CaptureCardModel
-    {
-        id: captureCardModel
-    }
-
-    EncodersModel
-    {
-        id: encodersModel
-    }
-
-    ChannelGroupsModel
-    {
-        id: channelGroupsModel
-    }
-
-    ChannelsModel
-    {
-        id: channelsModel
-        groupByCallsign: true
-    }
-
-    VideoSourceModel
-    {
-        id: videoSourceModel
-    }
+    /* --------------------------------------------------- WebCam --------------------------------------------------- */
 
     WebCamModel
     {
@@ -216,12 +160,6 @@ Item
         id: zmMonitorsModel
     }
 
-    /* ------------------------------------------------ Videos -----------------------------------------------------------*/
-    VideosModel
-    {
-        id: videosModel
-    }
-
     /* ------------------------------------------------ Video Files -------------------------------------------------------*/
     FileBrowserModel
     {
@@ -289,12 +227,6 @@ Item
         id: browserBookmarkModel
     }
 
-    /* ------------------------------------------------- MythTV Recordings ---------------------------------------------------------*/
-    MythRecordingsModel
-    {
-        id: recordingsModel
-    }
-
     /* --------------------------------------------- Schedules Direct JSON API ------------------------------------------------------*/
     SDJsonModel
     {
@@ -347,16 +279,12 @@ Item
 
     function getFeedList(feedSource)
     {
-        if (feedSource === "Live TV")
-            return channelList;
-        else if (feedSource === "Webcams")
+        if (feedSource === "Webcams")
             return webcamList;
         else if (feedSource === "Web Videos")
             return webvideoList;
         else if (feedSource === "Videos")
             return videoList;
-        else if (feedSource === "Recordings")
-            return recordingList;
         else if (feedSource === "ZoneMinder Cameras")
             return zmCameraList;
         else if (feedSource === "Tivo TV")
@@ -367,9 +295,7 @@ Item
 
     function addFeedMenu(popupMenu, feed, path, player)
     {
-        if (feed.feedName === "Live TV")
-            addChannelMenu(popupMenu, feed, path, player);
-        else if (feed.feedName === "IPTV")
+        if (feed.feedName === "IPTV")
             addIPTVMenu(popupMenu, feed, path, player);
         else if (feed.feedName === "Webcams")
             addWebcamMenu(popupMenu, feed, path, player);
@@ -377,31 +303,12 @@ Item
             addWebvideoMenu(popupMenu, feed, path, player);
         else if (feed.feedName === "Videos")
             addVideoMenu(popupMenu, feed, path, player);
-        else if (feed.feedName === "Recordings")
-            addRecordingMenu(popupMenu, feed, path, player);
+        //else if (feed.feedName === "Recordings")
+        //    addRecordingMenu(popupMenu, feed, path, player);
         else if (feed.feedName === "ZoneMinder Cameras")
             addZMCameraMenu(popupMenu, feed, path, player);
         else if (feed.feedName === "Advent Calendar")
             addAdventCalendarMenu(popupMenu, feed, path, player);
-    }
-
-    function addChannelMenu(popupMenu, feed, path, player)
-    {
-        for (var x = 0; x < captureCardModel.count; x++)
-        {
-            var cardDisplayName = captureCardModel.get(x).DisplayName;
-            popupMenu.addMenuItem(path, cardDisplayName)
-
-            // add the channels for this card
-            channelsProxyModel.sourceId = captureCardModel.get(x).SourceId
-
-            for (var y = 0; y < channelsProxyModel.count; y++)
-            {
-                var title = channelsProxyModel.get(y).ChanNum + " - " + channelsProxyModel.get(y).ChannelName;
-                var data = "player=" + player + "\nLive TV\n" + captureCardModel.get(x).SourceId + "\n" + y;
-                popupMenu.addMenuItem(path + "," + x , title, data);
-            }
-        }
     }
 
     function addIPTVMenu(popupMenu, feed, path, player)
@@ -494,10 +401,10 @@ Item
         }
     }
 
-    function addRecordingMenu(popupMenu, feed, path, player)
-    {
+    // function addRecordingMenu(popupMenu, feed, path, player)
+    // {
 
-    }
+    // }
 
     function addZMCameraMenu(popupMenu, feed, path, player)
     {

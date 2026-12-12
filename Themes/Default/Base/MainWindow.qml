@@ -293,7 +293,7 @@ Window
     {
         id: tickerUpdateTimer
         interval: 600000; running: true; repeat: true
-        onTriggered: tickerProcess.start(settings.sharePath.replace("file://", "") + "/qml/Scripts/ticker-grabber.py", [settings.configPath + "ticker.xml"]);
+        onTriggered: tickerProcess.start(settings.sharePath.replace("file://", "") + "Scripts/ticker-grabber.py", [settings.configPath + "ticker.xml"]);
     }
 
     Timer
@@ -354,7 +354,7 @@ Window
             showTicker: true
             Component.onCompleted:
             {
-                tickerProcess.start(settings.sharePath.replace("file://", "") + "/qml/Scripts/ticker-grabber.py", [settings.configPath + "ticker.xml"]);
+                tickerProcess.start(settings.sharePath.replace("file://", "") + "Scripts/ticker-grabber.py", [settings.configPath + "ticker.xml"]);
                 loadTheme();
             }
         }
@@ -621,9 +621,9 @@ Window
 
     function loadPlayerSources()
     {
-        log.info(Verbose.INFO, "loading playerSources from: " + settings.sharePath + "qml/Models/PlayerSourcesModel.qml");
+        log.info(Verbose.INFO, "loading playerSources from: " + settings.sharePath + "Models/PlayerSourcesModel.qml");
 
-        var component = Qt.createComponent(settings.sharePath + "qml/Models/PlayerSourcesModel.qml");
+        var component = Qt.createComponent(settings.sharePath + "Models/PlayerSourcesModel.qml");
 
         while (component.status != Component.Ready && component.status != Component.Error)
         {

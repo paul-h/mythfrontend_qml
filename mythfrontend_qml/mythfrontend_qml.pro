@@ -32,7 +32,7 @@ TARGET = mythfrontend_qml
 target.path = $${PREFIX}/bin
 INSTALLS = target
 
-qml.path = $${PREFIX}/share/mythtv/qml
+qml.path = $${PREFIX}/share/mythqml
 qml.files += ../Themes ../Models ../MenuThemes ../Scripts ../Streamlink main.qml Util.js
 
 INSTALLS += qml
@@ -44,10 +44,11 @@ QMAKE_CLEAN += $(TARGET)
 
 # Input
 HEADERS += sqlquerymodel.h databaseutils.h urlinterceptor.h settings.h mythutils.h process.h downloadmanager.h accessmanagerfactory.h
-HEADERS += mythincrementalmodel.h recordingsmodel.h zmeventsmodel.h eventlistener.h context.h logger.h
+HEADERS += mythincrementalmodel.h zmeventsmodel.h eventlistener.h context.h logger.h
 HEADERS += mdkapi.h mdkplayer.h svgimage.h qttelnet.h telnet.h fileio.h helper.h
 
 SOURCES += main.cpp
 SOURCES += sqlquerymodel.cpp databaseutils.cpp urlinterceptor.cpp settings.cpp mythutils.cpp downloadmanager.cpp
-SOURCES += mythincrementalmodel.cpp recordingsmodel.cpp zmeventsmodel.cpp context.cpp logger.cpp
+SOURCES += mythincrementalmodel.cpp zmeventsmodel.cpp context.cpp logger.cpp
 SOURCES += mdkapi.cpp mdkplayer.cpp svgimage.cpp qttelnet.cpp telnet.cpp fileio.cpp accessmanagerfactory.cpp
+

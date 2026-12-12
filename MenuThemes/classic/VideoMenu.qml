@@ -8,13 +8,7 @@ ListModel
 
     ListElement
     {
-        menutext: "Browse MythTV Videos"
-        loaderSource:"VideosGrid.qml"
-        waterMark: "watermark/video.png"
-    }
-    ListElement
-    {
-        menutext: "Browse Folder Videos"
+        menutext: "Browse Videos"
         loaderSource: "VideosGridFolder.qml"
         waterMark: "watermark/video_settings.png"
     }

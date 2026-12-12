@@ -229,7 +229,7 @@ BaseScreen
         Loader
         {
             id: panel2Loader
-            source: settings.sharePath + "qml/MenuThemes/panel/MainMenu.qml";
+            source: settings.sharePath + "MenuThemes/panel/MainMenu.qml";
         }
 
         ButtonList
@@ -549,7 +549,7 @@ BaseScreen
         if (button_list.model.get(button_list.currentIndex).menuSource !== undefined)
         {
             loader.sourceComponent = undefined;
-            loader.source = settings.sharePath + "qml/MenuThemes/panel/" + button_list.model.get(button_list.currentIndex).menuSource;
+            loader.source = settings.sharePath + "MenuThemes/panel/" + button_list.model.get(button_list.currentIndex).menuSource;
         }
         else
         {

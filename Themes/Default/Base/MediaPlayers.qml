@@ -1192,7 +1192,7 @@ FocusScope
             var parameters = ""
             if (newPlayer === "StreamLink")
             {
-                var pluginPath = settings.sharePath.replace("file://", "") + "qml/Streamlink/plugins/"
+                var pluginPath = settings.sharePath.replace("file://", "") + "Streamlink/plugins/"
                 // also search for plugins in the streamlink directory in the same location as the webcams list file
                 pluginPath += "," + Util.getPath(settings.webcamListFile.replace("file://", "")) + "/streamlink";
 

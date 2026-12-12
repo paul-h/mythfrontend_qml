@@ -32,7 +32,7 @@ TARGET = mythlauncher_qml
 target.path = $${PREFIX}/bin
 INSTALLS = target
 
-qml.path = $${PREFIX}/share/mythtv/qml
+qml.path = $${PREFIX}/share/mythqml
 qml.files += launcher.qml
 
 INSTALLS += qml

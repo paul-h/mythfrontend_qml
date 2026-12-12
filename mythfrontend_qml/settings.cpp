@@ -33,7 +33,7 @@ void Settings::initSettings(const QString &hostName, const QString &theme)
     // system paths
     setConfigPath(QDir::homePath() + "/.mythqml/");
     setSharePath(QString(SHAREPATH));
-    setQmlPath(QString(SHAREPATH) + "qml/Themes/" + theme + "/");
+    setQmlPath(QString(SHAREPATH) + "Themes/" + theme + "/");
 
     // feed source paths
     setVideoPath(gContext->m_databaseUtils->getSetting("VideoPath", hostName));
@@ -62,7 +62,7 @@ void Settings::initSettings(const QString &hostName, const QString &theme)
 
     // menu theme
     QString menuTheme = "classic"; // just use this for now
-    setMenuPath(QString(SHAREPATH) + "qml/MenuThemes/" + menuTheme + "/");
+    setMenuPath(QString(SHAREPATH) + "MenuThemes/" + menuTheme + "/");
 
     // show text borders debug flag
     setShowTextBorder(false);

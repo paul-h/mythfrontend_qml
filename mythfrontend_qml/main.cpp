@@ -15,7 +15,6 @@
 #include <QUrl>
 
 // mythfrontend_qml
-#include "recordingsmodel.h"
 #include "zmeventsmodel.h"
 #include "sqlquerymodel.h"
 #include "svgimage.h"
@@ -123,10 +122,7 @@ int main(int argc, char *argv[])
 
     // these are frontend only
 
-    // recordings model
     qmlRegisterType<Telnet>("Telnet", 1, 0, "Telnet");
-
-    qmlRegisterType<RecordingsModel>("RecordingsModel", 1, 0, "RecordingsModel");
 
     //ZoneMinder Events model
     qmlRegisterType<ZMEventsModel>("ZMEventsModel", 1, 0, "ZMEventsModel");
@@ -152,11 +148,6 @@ int main(int argc, char *argv[])
     rssFeedsModel->setQuery("SELECT name, url, ico, updated, podcast FROM newssites ORDER BY name", gContext->m_databaseUtils->getMythTVDatabase());
     gContext->m_engine->rootContext()->setContextProperty("rssFeedsModel", rssFeedsModel);
 
-    // create the tv channels model
-    SqlQueryModel *dbChannelsModel = new SqlQueryModel(gContext->m_engine);
-    dbChannelsModel->setQuery("SELECT chanid, channum, callsign, name, icon, xmltvid FROM channel ORDER BY cast(channum as unsigned);", gContext->m_databaseUtils->getMythTVDatabase());
-    gContext->m_engine->rootContext()->setContextProperty("dbChannelsModel", dbChannelsModel);
-
     // create the optional jumpto property
     QString jumpto = parser.value(jumpOption);
     gContext->m_engine->rootContext()->setContextProperty("jumpto", QString(jumpto));
@@ -172,7 +163,7 @@ int main(int argc, char *argv[])
     qQuickDownloadMaster->setNetworkAccessManager(gContext->m_engine->networkAccessManager());
 
     gContext->m_engine->clearComponentCache();
-    gContext->m_engine->load(QUrl(QString(SHAREPATH) + "qml/main.qml"));
+    gContext->m_engine->load(QUrl(QString(SHAREPATH) + "main.qml"));
     app->exec();
 
     delete gContext;
