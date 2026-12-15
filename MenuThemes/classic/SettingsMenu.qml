@@ -8,12 +8,6 @@ ListModel
 
     ListElement
     {
-        menutext: "Myth Backend"
-        loaderSource: "settings/BackendSettingsEditor.qml"
-        waterMark: "watermark/keys.png"
-    }
-    ListElement
-    {
         menutext: "Theme Settings"
         loaderSource: "settings/ThemeSettingsEditor.qml"
         waterMark: "watermark/keys.png"
