@@ -932,7 +932,7 @@ Window
                 doSleep = true;
         }
 
-        onStateChanged:
+        onStateChanged: state =>
         {
             if (state === Process.Running)
             {
