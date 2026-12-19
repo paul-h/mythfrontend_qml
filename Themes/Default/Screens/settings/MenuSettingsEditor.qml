@@ -26,7 +26,7 @@ BaseScreen
         {
             // RED - add item
             defaults = {"menu": "Home Assistant", "position": menuItems.count + 1, "menuText": "", "loaderSource": "WebBrowser.qml", "waterMark": "watermark/home_assistant.svg", "url": "", "zoom": 1.0, "fullscreen": 0, "layout": 0, "exec": ""};
-            stack.push({item: mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), properties:{itemIndex: -1, itemList: menuItems, defaults: defaults}});
+            stack.push(mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), {itemIndex: -1, itemList: menuItems, defaults: defaults});
         }
         else if (event.key === Qt.Key_F2 || event.key === Qt.Key_D)
         {
@@ -36,7 +36,7 @@ BaseScreen
         else if (event.key === Qt.Key_F3 || event.key === Qt.Key_E)
         {
             // YELLOW - amend item
-            stack.push({item: mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), properties:{itemIndex: list.currentIndex, itemList: menuItems}});
+            stack.push(mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), {itemIndex: list.currentIndex, itemList: menuItems});
         }
         else if (event.key === Qt.Key_F4)
         {
@@ -44,7 +44,7 @@ BaseScreen
             defaults = {"menu": menuItems.get(list.currentIndex).menu, "position": menuItems.count + 1, "menuText": menuItems.get(list.currentIndex).menutext, "loaderSource": menuItems.get(list.currentIndex).loaderSource,
                         "waterMark": menuItems.get(list.currentIndex).waterMark, "url": menuItems.get(list.currentIndex).url, "zoom": menuItems.get(list.currentIndex).zoom, "fullscreen": menuItems.get(list.currentIndex).fullscreen,
                         "layout": menuItems.get(list.currentIndex).layzout, "exec": menuItems.get(list.currentIndex).exec};
-            stack.push({item: mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), properties:{itemIndex: -1, itemList: menuItems, defaults: defaults}});
+            stack.push(mythUtils.findThemeFile("Screens/settings/MenuItemEditor.qml"), {itemIndex: -1, itemList: menuItems, defaults: defaults});
         }
         else
             event.accepted = false;

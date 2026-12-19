@@ -266,7 +266,7 @@ Item
             node.type === SourceTreeModel.NodeType.YouTube_Video || node.type === SourceTreeModel.NodeType.Videos_Video || node.type === SourceTreeModel.NodeType.Media_File)
         {
             playerSources.adhocList = node.parent.subNodes;
-            stack.push({item: mythUtils.findThemeFile("Screens/InternalPlayer.qml"), properties:{defaultFeedSource: "Adhoc", defaultFilter: "", defaultCurrentFeed: currentIndex}});
+            stack.push(mythUtils.findThemeFile("Screens/InternalPlayer.qml"), {defaultFeedSource: "Adhoc", defaultFilter: "", defaultCurrentFeed: currentIndex});
         }
         else if (node.type === SourceTreeModel.NodeType.Radio_Stream)
         {
@@ -294,9 +294,9 @@ Item
                 else
                 {
                     //if (root.isPanel)
-                    //    panelStack.push({item: Qt.resolvedUrl("VideosGridFolder.qml"), properties:{folder: model.get(currentIndex, "filePath")}});
+                    //    panelStack.push(Qt.resolvedUrl("VideosGridFolder.qml"), {folder: model.get(currentIndex, "filePath")});
                     //else
-                    //    stack.push({item: Qt.resolvedUrl("VideosGridFolder.qml"), properties:{folder: model.get(currentIndex, "filePath")}});
+                    //    stack.push(Qt.resolvedUrl("VideosGridFolder.qml"), {folder: model.get(currentIndex, "filePath")});
                 }
             }
             else
@@ -316,7 +316,7 @@ Item
                     //else
                     {
                         playerSources.adhocList = node.parent.subNodes;
-                        var item = stack.push({item: mythUtils.findThemeFile("Screens/InternalPlayer.qml"), properties:{defaultFeedSource:  "Adhoc", defaultFilter:  "", defaultCurrentFeed: currentIndex}});
+                        var item = stack.push(mythUtils.findThemeFile("Screens/InternalPlayer.qml"), {defaultFeedSource:  "Adhoc", defaultFilter:  "", defaultCurrentFeed: currentIndex});
                     }
                 }
             }
@@ -339,7 +339,7 @@ Item
             else if (!url.startsWith("http://") && !url.startsWith("https://"))
                 url = "http://" + url;
 
-            stack.push({item: mythUtils.findThemeFile("Screens/WebBrowser.qml"), properties:{url: url, fullscreen: fullscreen, zoomFactor: zoom}});
+            stack.push(mythUtils.findThemeFile("Screens/WebBrowser.qml"), {url: url, fullscreen: fullscreen, zoomFactor: zoom});
         }
     }
 

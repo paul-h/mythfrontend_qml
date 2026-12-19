@@ -49,7 +49,7 @@ BaseScreen
         else if (event.key === Qt.Key_F1 || event.key === Qt.Key_A)
         {
             // RED - search for stream
-            stack.push({item: Qt.resolvedUrl("SearchRadioStreams.qml"), properties:{player: streamPlayer}});
+            stack.push(Qt.resolvedUrl("SearchRadioStreams.qml"), {player: streamPlayer});
             returnSound.play();
         }
         else if (event.key === Qt.Key_F2)

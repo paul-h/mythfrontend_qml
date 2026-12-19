@@ -270,8 +270,9 @@ Window
         interval: (idleTime * 60) * 1000; running: (idleTime > 0 ? true : false); repeat: true
         onTriggered:
         {
+            log.info(Verbose.GENERAL, "idleTimer: showing Idle Screen");
             stop();
-            stack.push({item: mythUtils.findThemeFile("Screens/IdleScreen.qml")});
+            stack.push(mythUtils.findThemeFile("Screens/IdleScreen.qml"));
         }
     }
 
@@ -807,7 +808,7 @@ Window
         if (!url.startsWith("http://") && !url.startsWith("https://") && !url.startsWith("file://"))
             url = "http://" + url;
 
-        stack.push({item: mythUtils.findThemeFile("Screens/WebBrowser.qml"), properties:{url: url, zoomFactor: zoom, fullscreen: fullscreen}});
+        stack.push(mythUtils.findThemeFile("Screens/WebBrowser.qml"), {url: url, zoomFactor: zoom, fullscreen: fullscreen});
     }
 
     function showNotification(message, timeOut)
@@ -948,7 +949,7 @@ Window
         else if (lastShownIndex + 1 < whatsNewModel.count)
         {
             messageSound.play();
-            stack.push({item: mythUtils.findThemeFile("Screens/WhatsNew.qml"), properties:{autoShow: true}});
+            stack.push(mythUtils.findThemeFile("Screens/WhatsNew.qml"), {autoShow: true});
         }
     }
 
@@ -1373,20 +1374,20 @@ Window
                     if (jumpModel.get(x).loaderSource === "ThemedMenu.qml")
                     {
                         menuLoader.source = settings.menuPath + jumpModel.get(x).menuSource;
-                        stack.push({item: mythUtils.findThemeFile("Screens/ThemedMenu.qml"), properties:{model: menuLoader.item}});
+                        stack.push(mythUtils.findThemeFile("Screens/ThemedMenu.qml"), {model: menuLoader.item});
                     }
                     else if (jumpModel.get(x).loaderSource === "WebBrowser.qml")
                     {
                         var url = jumpModel.get(x).url
                         var zoom = xscale(jumpModel.get(x).zoom)
                         var fullscreen = jumpModel.get(x).fullscreen
-                        stack.push({item: mythUtils.findThemeFile("Screens/WebBrowser.qml"), properties:{url: url, fullscreen: fullscreen, zoomFactor: zoom}});
+                        stack.push(mythUtils.findThemeFile("Screens/WebBrowser.qml"), {url: url, fullscreen: fullscreen, zoomFactor: zoom});
                     }
                     else if (jumpModel.get(x).loaderSource === "InternalPlayer.qml")
                     {
                         var layout = jumpModel.get(x).layout
                         var feedSource = jumpModel.get(x).feedSource
-                        stack.push({item: mythUtils.findThemeFile("Screens/InternalPlayer.qml"), properties:{layout: layout, defaultFeedSource: feedSource, defaultCurrentFeed: 0}});
+                        stack.push(mythUtils.findThemeFile("Screens/InternalPlayer.qml"), {layout: layout, defaultFeedSource: feedSource, defaultCurrentFeed: 0});
                     }
                     else if (jumpModel.get(x).loaderSource === "External Program")
                     {
@@ -1398,7 +1399,7 @@ Window
                     }
                     else
                     {
-                        stack.push({item: mythUtils.findThemeFile("Screens/" + jumpModel.get(x).loaderSource)})
+                        stack.push(mythUtils.findThemeFile("Screens/" + jumpModel.get(x).loaderSource))
                     }
 
                     return;

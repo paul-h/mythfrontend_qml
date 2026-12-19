@@ -173,7 +173,7 @@ BaseScreen
         }
         else if (event.key === Qt.Key_E)
         {
-            var item = stack.push({item: Qt.resolvedUrl("MediaMetadataEditor.qml"), properties:{metadata: _metadata[videoList.currentIndex]}});
+            var item = stack.push(Qt.resolvedUrl("MediaMetadataEditor.qml"), {metadata: _metadata[videoList.currentIndex]});
             item.saved.connect(updateMetadata);
             event.accepted = true;
         }

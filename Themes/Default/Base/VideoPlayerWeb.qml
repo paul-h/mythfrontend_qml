@@ -27,9 +27,9 @@ Item
             var website = request.requestedUrl.toString();
             var zoom = zoomFactor;
             if (isPanel)
-                panelStack.push({item: mythUtils.findThemeFile("Screens/WebBrowser.qml"), properties:{url: website, zoomFactor: zoom}});
+                panelStack.push(mythUtils.findThemeFile("Screens/WebBrowser.qml"), {url: website, zoomFactor: zoom});
             else
-                stack.push({item: mythUtils.findThemeFile("Screens/WebBrowser.qml"), properties:{url: website, zoomFactor: zoom}});
+                stack.push(mythUtils.findThemeFile("Screens/WebBrowser.qml"), {url: website, zoomFactor: zoom});
         }
         onFullScreenRequested: request => request.accept();
         onNavigationRequested: request => request.action = WebEngineNavigationRequest.AcceptRequest;

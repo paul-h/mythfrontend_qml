@@ -216,7 +216,7 @@ BaseScreen
                 var feedFilter = model1.get(row).feedFilter;
                 var feedIndex = col;
                 console.log("feedSource: " + feedSource + ", feedFilter" + feedFilter, ", feedIndex: " + feedIndex);
-                var item = stack.push({item: mythUtils.findThemeFile("Screens/InternalPlayer.qml"), properties:{defaultFeedSource:  feedSource, defaultFilter:  feedFilter, defaultCurrentFeed: feedIndex}});
+                var item = stack.push(mythUtils.findThemeFile("Screens/InternalPlayer.qml"), {defaultFeedSource:  feedSource, defaultFilter:  feedFilter, defaultCurrentFeed: feedIndex});
                 //item.feedChanged.connect(feedChanged);
 
             }

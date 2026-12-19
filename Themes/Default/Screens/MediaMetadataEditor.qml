@@ -1246,7 +1246,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.imdb.com/title/" + imdbEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1311,7 +1311,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.themoviedb.org/tv/" + tmdbEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1374,7 +1374,7 @@ BaseScreen
                     var slug = thetvdbSearchResult["slug"];
                     var zoom = xscale(1.0);
                     var url = "https://thetvdb.com/series/" + slug;
-                    stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                    stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
                 }
             }
         }
@@ -1451,7 +1451,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.tvmaze.com/shows/" + tvmazeEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1532,7 +1532,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://fanart.tv/series/" + fanartEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1622,7 +1622,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.imdb.com/title/" + episodeImdbEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1697,7 +1697,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.themoviedb.org/tv/" + episodeTmdbEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1772,7 +1772,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.themoviedb.org/tv/" + episodeTmdbEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1847,7 +1847,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://www.tvmaze.com/episodes/" + episodeTvmazeEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
@@ -1928,7 +1928,7 @@ BaseScreen
             {
                 var zoom = xscale(1.0);
                 var url = "https://fanart.tv/series/" + episodeFanartEdit.text
-                stack.push({item: Qt.resolvedUrl("WebBrowser.qml"), properties:{url: url, zoomFactor: zoom}});
+                stack.push(Qt.resolvedUrl("WebBrowser.qml"), {url: url, zoomFactor: zoom});
             }
         }
 
