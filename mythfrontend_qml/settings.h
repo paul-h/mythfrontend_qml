@@ -12,27 +12,14 @@ class Settings : public QObject
     Q_INVOKABLE QString getSetting(const QString &setting);
     Q_INVOKABLE void setSetting(const QString &setting, const QString &value);
 
-    // mysql DB
-    Q_PROPERTY(QString mysqlIP READ mysqlIP WRITE setMysqlIP NOTIFY mysqlIPChanged)
-    Q_PROPERTY(int     mysqlPort READ mysqlPort WRITE setMysqlPort NOTIFY mysqlPortChanged)
-    Q_PROPERTY(QString mysqlUser READ mysqlUser WRITE setMysqlUser NOTIFY mysqlUserChanged)
-    Q_PROPERTY(QString mysqlPassword READ mysqlPassword WRITE setMysqlPassword NOTIFY mysqlPasswordChanged)
-    Q_PROPERTY(QString mysqlDBName READ mysqlDBName WRITE setMysqlDBName NOTIFY mysqlDBNameChanged)
-
-    //  MythTV backend
+    //  MythQML
     Q_PROPERTY(QString themeName READ themeName WRITE setThemeName NOTIFY themeNameChanged)
     Q_PROPERTY(QString hostName READ hostName WRITE setHostName NOTIFY hostNameChanged)
-    Q_PROPERTY(QString masterIP READ masterIP WRITE setMasterIP NOTIFY masterIPChanged)
-    Q_PROPERTY(int     masterPort READ masterPort WRITE setMasterPort NOTIFY masterPortChanged)
-    Q_PROPERTY(QString masterBackend READ masterBackend NOTIFY masterBackendChanged)
-    Q_PROPERTY(QString masterBackendV2 READ masterBackendV2 NOTIFY masterBackendV2Changed)
-    Q_PROPERTY(QString securityPin READ securityPin  WRITE setSecurityPin  NOTIFY securityPinChanged)
     Q_PROPERTY(QString configPath READ configPath WRITE setConfigPath NOTIFY configPathChanged)
     Q_PROPERTY(QString sharePath READ sharePath WRITE setSharePath NOTIFY sharePathChanged)
     Q_PROPERTY(QString qmlPath READ qmlPath WRITE setQmlPath NOTIFY qmlPathChanged)
     Q_PROPERTY(QString menuPath READ menuPath WRITE setMenuPath NOTIFY menuPathChanged)
 
-    Q_PROPERTY(int websocketPort READ websocketPort WRITE setWebsocketPort NOTIFY websocketPortChanged)
     Q_PROPERTY(QString videoPath READ videoPath WRITE setVideoPath NOTIFY videoPathChanged)
     Q_PROPERTY(QString picturePath READ picturePath WRITE setPicturePath NOTIFY picturePathChanged)
     Q_PROPERTY(QString sdChannels READ sdChannels WRITE setSdChannels NOTIFY sdChannelsChanged)
@@ -120,17 +107,11 @@ class Settings : public QObject
 
     void themeNameChanged(void);
     void hostNameChanged(void);
-    void masterIPChanged(void);
-    void masterPortChanged(void);
-    void masterBackendChanged(void);
-    void masterBackendV2Changed(void);
-    void securityPinChanged(void);
     void configPathChanged(void);
     void sharePathChanged(void);
     void qmlPathChanged(void);
     void menuPathChanged(void);
 
-    void websocketPortChanged(void);
     void videoPathChanged(void);
     void picturePathChanged(void);
     void sdChannelsChanged(void);
@@ -201,40 +182,13 @@ class Settings : public QObject
     void setDefaultSettings(const QString &hostName);
     void initSettings(const QString &hostName, const QString &theme);
 
-    // Mysql Database
-    QString mysqlIP(void);
-    void setMysqlIP(const QString &mysqlIP);
 
-    int mysqlPort(void);
-    void setMysqlPort(int mysqlPort);
-
-    QString mysqlUser(void);
-    void setMysqlUser(const QString &mysqlUser);
-
-    QString mysqlPassword(void);
-    void setMysqlPassword(const QString &mysqlPassword);
-
-    QString mysqlDBName(void);
-    void setMysqlDBName(const QString &mysqlDBName);
-
-    // MythTV backend
+    // MythQML
     QString themeName(void);
     void    setThemeName(const QString &themeName);
 
     QString hostName(void);
     void    setHostName(const QString &hostName);
-
-    QString masterIP(void);
-    void    setMasterIP(const QString &masterIP);
-
-    int     masterPort(void);
-    void    setMasterPort(int masterPort);
-
-    QString masterBackend(void);
-    QString masterBackendV2(void);
-
-    QString securityPin(void);
-    void    setSecurityPin(const QString &securityPin);
 
     QString configPath(void);
     void    setConfigPath(const QString &configPath);
@@ -247,9 +201,6 @@ class Settings : public QObject
 
     QString menuPath(void);
     void    setMenuPath(const QString &menuPath);
-
-    int     websocketPort(void);
-    void    setWebsocketPort(int websocketPort);
 
     QString videoPath(void);
     void    setVideoPath(const QString &videoPath);
@@ -405,19 +356,9 @@ class Settings : public QObject
     void    setHAMenuFile(const QString &haMenuFile);
 
 private:
-    // Mysql Database
-    QString m_mysqlIP;
-    int     m_mysqlPort;
-    QString m_mysqlUser;
-    QString m_mysqlPassword;
-    QString m_mysqlDBName;
-
-    // MythTV Backend
+    // MythQML
     QString m_themeName;
     QString m_hostName;
-    QString m_masterIP;
-    int     m_masterPort;
-    QString m_securityPin;
     QString m_configPath;
     QString m_sharePath;
     QString m_qmlPath;
@@ -427,7 +368,6 @@ private:
     QString m_youtubeSubListFile;
     QString m_youtubeAPIKey;
 
-    int     m_websocketPort;
     QString m_videoPath;
     QString m_picturePath;
     QString m_sdChannels;

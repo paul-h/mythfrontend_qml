@@ -13,12 +13,6 @@ class DatabaseUtils : public QObject
     // add a database
     Q_INVOKABLE bool addDatabase(QObject* database);
 
-    // these use the MythTV database
-    Q_INVOKABLE void updateChannel(int chanid, QString chanName, QString chanNo, QString xmltvid, QString callsign);
-
-    Q_INVOKABLE QString getMythSetting(const QString &settingName, const QString &hostName, const QString &defaultValue = "");
-    Q_INVOKABLE bool    setMythSetting(QString settingName, QString hostName, QString value);
-
     // these use the MythQML database
     Q_INVOKABLE QString getSetting(const QString &settingName, const QString &hostName, const QString &defaultValue = "");
     Q_INVOKABLE bool    setSetting(QString settingName, QString hostName, QString value);
@@ -56,13 +50,10 @@ class DatabaseUtils : public QObject
 
     Q_INVOKABLE bool updateMediaItem(const QString &metadata);
 
-    bool initMythDB(void);
     bool initMythQMLDB(void);
-    bool loadMythDBSettings(void);
     bool addSQLite3Database(const QString &name, const QString &filename);
     bool addMySQLDatabase(const QString &name, const QString &host, int port, const QString &user, const QString &password, const QString &databaseName);
 
-    QSqlDatabase getMythTVDatabase(void) {return m_dbMap["mythtv"];}
     QSqlDatabase getMythQMLDatabase(void) {return m_dbMap["mythqml"];}
     QSqlDatabase getDatabase(const QString &database);
 
