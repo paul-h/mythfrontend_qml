@@ -123,18 +123,6 @@ bool Context::init()
 
     m_engine->rootContext()->setContextProperty("settings", m_settings);
 
-    // attempt to connect to the MythTV database using our stored credentials
-    if (!m_databaseUtils->initMythDB())
-    {
-        // failed so try to get the DB credentials from the config.xml
-        if (!m_databaseUtils->loadMythDBSettings())
-        {
-            // failed to open MythTV database using stored/default credentials or from the mythtv config.xml file
-            gContext->m_logger->error(Verbose::GENERAL, "Failed to open the MythTV database - Please make sure the "
-                                                        "Mysql settings are correct on the Myth Backend settings page");
-        }
-    }
-
     // create systemid property
     m_engine->rootContext()->setContextProperty("systemid", systemID());
 

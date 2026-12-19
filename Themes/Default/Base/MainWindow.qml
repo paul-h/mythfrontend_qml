@@ -171,46 +171,6 @@ Window
         }
     }
 
-    WebSocket
-    {
-        id: webSocket
-        url: "ws://" + settings.masterIP + ":" + settings.websocketPort
-        onTextMessageReceived:
-        {
-            log.debug(Verbose.WEBSOCKET, "WebSocket: Received message - " + message)
-        }
-        onStatusChanged:
-        {
-            if (webSocket.status == WebSocket.Error)
-            {
-                log.error(Verbose.WEBSOCKET, "WebSocket: Error - " + webSocket.errorString + " (" + url + ")");
-
-                // the old server used a different port lets try that
-                if (settings.masterPort === settings.websocketPort)
-                {
-                    settings.websocketPort = settings.websocketPort + 5;
-                    log.error(Verbose.WEBSOCKET, "WebSocket: trying old websocket port (" + settings.websocketPort + ")");
-                }
-            }
-            else if (webSocket.status == WebSocket.Connecting)
-            {
-                log.debug(Verbose.WEBSOCKET, "WebSocket: connecting");
-            }
-            else if (webSocket.status == WebSocket.Open)
-            {
-                log.debug(Verbose.WEBSOCKET, "WebSocket: Open");
-                webSocket.sendTextMessage("WS_EVENT_ENABLE");
-                webSocket.sendTextMessage("WS_EVENT_SET_FILTER LIVETV_CHAIN RECORDING_LIST_CHANGE UPDATE_FILE_SIZE SCHEDULE_CHANGE");
-            }
-            else if (webSocket.status == WebSocket.Closed)
-            {
-                log.debug(Verbose.WEBSOCKET, "WebSocket: closed")
-            }
-        }
-
-        active: true
-    }
-
     function xscale(x)
     {
         return x * wmult;

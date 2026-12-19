@@ -18,18 +18,6 @@ void Settings::initSettings(const QString &hostName, const QString &theme)
     setThemeName(theme);
     setHostName(hostName);
 
-    // mysql database
-    setMysqlIP(gContext->m_databaseUtils->getSetting("MysqlIP", hostName));
-    setMysqlPort(gContext->m_databaseUtils->getSetting("MysqlPort", hostName).toInt());
-    setMysqlUser(gContext->m_databaseUtils->getSetting("MysqlUser", hostName));
-    setMysqlPassword(gContext->m_databaseUtils->getSetting("MysqlPassword", hostName));
-    setMysqlDBName(gContext->m_databaseUtils->getSetting("MysqlDBName", hostName));
-
-    // master backend
-    setMasterIP(gContext->m_databaseUtils->getSetting("MasterIP", hostName));
-    setMasterPort(gContext->m_databaseUtils->getSetting("MasterPort", hostName).toInt());
-    setSecurityPin(gContext->m_databaseUtils->getSetting("SecurityPin", hostName));
-
     // system paths
     setConfigPath(QDir::homePath() + "/.mythqml/");
     setSharePath(QString(SHAREPATH));
@@ -43,9 +31,6 @@ void Settings::initSettings(const QString &hostName, const QString &theme)
     setWebvideoListFile(gContext->m_databaseUtils->getSetting("WebvideoListFile", hostName));
     setYoutubeSubListFile(gContext->m_databaseUtils->getSetting("YoutubeSubListFile", hostName));
     setYoutubeAPIKey(gContext->m_databaseUtils->getSetting("YoutubeAPIKey", hostName));
-
-    // default the websocket port to the master backend port
-    setWebsocketPort(masterPort());
 
     // start fullscreen
     setStartFullscreen((gContext->m_databaseUtils->getSetting("StartFullScreen", hostName) == "true"));
@@ -128,56 +113,6 @@ void Settings::initSettings(const QString &hostName, const QString &theme)
 
 void Settings::setDefaultSettings(const QString &hostName)
 {
-    // mysql
-    if (gContext->m_databaseUtils->getSetting("MysqlIP", hostName) == "")
-    {
-        setMysqlIP("127.0.0.1");
-        gContext->m_databaseUtils->setSetting("MysqlIP", hostName, "127.0.0.1");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("MysqlPort", hostName) == "")
-    {
-        setMysqlPort(3306);
-        gContext->m_databaseUtils->setSetting("MysqlPort", hostName, "3306");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("MysqlUser", hostName) == "")
-    {
-        setMysqlUser("mythtv");
-        gContext->m_databaseUtils->setSetting("MysqlUser", hostName, "mythtv");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("MysqlPassword", hostName) == "")
-    {
-        setMysqlPassword("mythtv");
-        gContext->m_databaseUtils->setSetting("MysqlPassword", hostName, "mythtv");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("MysqlDBName", hostName) == "")
-    {
-        setMysqlDBName("mythconverg");
-        gContext->m_databaseUtils->setSetting("MysqlDBName", hostName, "mythconverg");
-    }
-
-    // master backend
-    if (gContext->m_databaseUtils->getSetting("MasterIP", hostName) == "")
-    {
-        setMasterIP("127.0.0.1");
-        gContext->m_databaseUtils->setSetting("MasterIP", hostName, "127.0.0.1");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("MasterPort", hostName) == "")
-    {
-        setMasterPort(6544);
-        gContext->m_databaseUtils->setSetting("MasterPort", hostName, "6544");
-    }
-
-    if (gContext->m_databaseUtils->getSetting("SecurityPin", hostName) == "")
-    {
-        setSecurityPin("0000"); // TODO check this is the default
-        gContext->m_databaseUtils->setSetting("SecurityPin", hostName, "0000");
-    }
-
     // feed source paths
     if (gContext->m_databaseUtils->getSetting("WebcamListFile", hostName) == "")
     {
@@ -337,62 +272,7 @@ void Settings::setSetting(const QString &setting, const QString &value)
     gContext->m_databaseUtils->setSetting(setting, m_hostName, value);
 }
 
-// Mysql Database
-QString Settings::mysqlIP(void)
-{
-    return m_mysqlIP;
-}
-
-void Settings::setMysqlIP(const QString &mysqlIP)
-{
-    m_mysqlIP = mysqlIP;
-    emit mysqlIPChanged();
-}
-
-int Settings::mysqlPort(void)
-{
-    return m_mysqlPort;
-}
-
-void Settings::setMysqlPort(int mysqlPort)
-{
-    m_mysqlPort = mysqlPort;
-    emit mysqlPortChanged();
-}
-
-QString Settings::mysqlUser(void)
-{
-    return m_mysqlUser;
-}
-
-void Settings::setMysqlUser(const QString &mysqlUser)
-{
-    m_mysqlUser = mysqlUser;
-    emit mysqlUserChanged();
-}
-
-QString Settings::mysqlPassword(void)
-{
-    return m_mysqlPassword;
-}
-
-void Settings::setMysqlPassword(const QString &mysqlPassword)
-{
-    m_mysqlPassword = mysqlPassword;
-    emit mysqlPasswordChanged();
-}
-QString Settings::mysqlDBName(void)
-{
-    return m_mysqlDBName;
-}
-
-void Settings::setMysqlDBName(const QString &mysqlDBName)
-{
-    m_mysqlDBName = mysqlDBName;
-    emit mysqlDBNameChanged();
-}
-
-// MythTV backend
+// MythQML
 QString Settings::themeName(void)
 {
     return m_themeName;
@@ -417,51 +297,6 @@ void Settings::setHostName(const QString &hostName)
 {
     m_hostName = hostName;
     emit hostNameChanged();
-}
-
-QString Settings::masterIP(void)
-{
-    return m_masterIP;
-}
-
-void Settings::setMasterIP(const QString &masterIP)
-{
-    m_masterIP = masterIP;
-    emit masterIPChanged();
-    emit masterBackendChanged();
-}
-
-int Settings::masterPort(void)
-{
-    return m_masterPort;
-}
-
-void Settings::setMasterPort(int masterPort)
-{
-    m_masterPort = masterPort;
-    emit masterPortChanged();
-    emit masterBackendChanged();
-}
-
-QString Settings::masterBackend()
-{
-    return QString("http://%1:%2/").arg(m_masterIP).arg(m_masterPort);
-}
-
-QString Settings::masterBackendV2()
-{
-    return QString("http://%1:%2").arg(m_masterIP).arg(m_masterPort + 200);
-}
-
-QString Settings::securityPin(void)
-{
-    return m_securityPin;
-}
-
-void Settings::setSecurityPin(const QString &securityPin)
-{
-    m_securityPin = securityPin;
-    emit securityPinChanged();
 }
 
 QString Settings::configPath(void)
@@ -506,17 +341,6 @@ void Settings::setMenuPath(const QString &menuPath)
 {
     m_menuPath = menuPath;
     emit menuPathChanged();
-}
-
-int Settings::websocketPort(void)
-{
-    return m_websocketPort;
-}
-
-void Settings::setWebsocketPort(int websocketPort)
-{
-    m_websocketPort = websocketPort;
-    emit websocketPortChanged();
 }
 
 QString Settings::videoPath(void)
