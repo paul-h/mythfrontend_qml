@@ -303,8 +303,8 @@ BaseScreen
         //    return articleModel.get(index).mediaContentUrl2;
         else if (articleModel.get(index).enclosureType === "image" && articleModel.get(index).enclosureUrl !== "")
             return articleModel.get(index).enclosureUrl;
-        else if (rssFeedsModel.data(rssFeedsModel.index(feedList.currentIndex, 2)) !== "")
-            return rssFeedsModel.data(rssFeedsModel.index(feedList.currentIndex, 2))
+        else if (rssFeedsModel.get(feedList.currentIndex, "icon") !== "")
+            return rssFeedsModel.get(feedList.currentIndex, "icon")
         else
             return mythUtils.findThemeFile("images/grid_noimage.png");
     }
