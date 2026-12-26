@@ -47,7 +47,7 @@ BaseScreen
         }
         else if (event.key === Qt.Key_F4)
         {
-            var item = stack.push({item: Qt.resolvedUrl("settings/RssFeedsEditor.qml"), properties:{feedid: rssFeedsModel.get(feedList.currentIndex, "feedid")}});
+            var item = stack.push(Qt.resolvedUrl("settings/RssFeedsEditor.qml"), {feedid: rssFeedsModel.get(feedList.currentIndex, "feedid")});
             item.saved.connect(reloadFeeds);
         }
         else if (event.key === Qt.Key_F5)
