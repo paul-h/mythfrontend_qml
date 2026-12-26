@@ -121,7 +121,7 @@ BaseDialog
                     if (displayField === "item")
                         return item;
 
-                    if (index >= 0 && index < listProxyModel. count && displayField != "")
+                    if (index >= 0 && index < listProxyModel.count && displayField != "")
                     {
                         if (listProxyModel.get(index, displayField) != undefined)
                             return listProxyModel.get(index, displayField);

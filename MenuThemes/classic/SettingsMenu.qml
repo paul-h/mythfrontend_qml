@@ -90,4 +90,10 @@ ListModel
         loaderSource:"settings/MenuSettingsEditor.qml"
         waterMark: "watermark/keys.png"
     }
+    ListElement
+    {
+        menutext: "RSS Feeds Editor"
+        loaderSource:"settings/RssFeedsEditor.qml"
+        waterMark: "watermark/keys.png"
+    }
 }
