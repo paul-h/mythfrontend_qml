@@ -18,7 +18,8 @@ ProgramListModel 1.0 ProgramListModel.qml
 RadioBrowserModel 1.0 RadioBrowserModel.qml
 RadioStreamModel 1.0 RadioStreamModel.qml
 RailcamModel 1.0 RailcamModel.qml
-RssFeedModel 1.0 RssFeedModel.qml
+RssFeedsModel 1.0 RssFeedsModel.qml
+RssArticleModel 1.0 RssArticleModel.qml
 SourceTreeModel 1.0 SourceTreeModel.qml
 SDChannelsModel 1.0 SDChannelsModel.qml
 SDJsonModel 1.0 SDJsonModel.qml

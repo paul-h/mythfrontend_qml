@@ -48,6 +48,11 @@ class DatabaseUtils : public QObject
     Q_INVOKABLE bool haveVideoBookmark(const QString &url);
     Q_INVOKABLE int  getVideoBookmark(const QString &url);
 
+    // RSS feeds
+    Q_INVOKABLE int  addRSSFeed(const QString &name, const QString &category, const QString &url, const QString &icon, const QString &date_modified, bool podcast);
+    Q_INVOKABLE void updateRSSFeed(int feedid, const QString &name, const QString &category, const QString &url, const QString &icon, const QString &date_modified, bool podcast);
+    Q_INVOKABLE void deleteRSSFeed(int feedid);
+
     Q_INVOKABLE bool updateMediaItem(const QString &metadata);
 
     bool initMythQMLDB(void);

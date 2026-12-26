@@ -484,6 +484,70 @@ int DatabaseUtils::getVideoBookmark(const QString &url)
     return bookmark;
 }
 
+// RSS Feeds
+
+int DatabaseUtils::addRSSFeed(const QString &name, const QString &category, const QString &url, const QString &icon, const QString &date_modified, bool podcast)
+{
+    gContext->m_logger->debug(Verbose::DATABASE, QString("DatabaseUtils::updateRSSFeed: name is: %1, category is: %2, url is: %3, icon is: %4, date_modified is: %5, podcast is: %6")
+                                                     .arg(name).arg(category).arg(url).arg(icon).arg(date_modified).arg(podcast));
+
+    QSqlQuery query(getMythQMLDatabase());
+    query.prepare("INSERT INTO rssfeeds (name, category, url, icon, date_modified, podcast) "
+                  "VALUES (:NAME, :CATEGORY, :URL, :ICON, :DATE_MODIFIED, :PODCAST);");
+    query.bindValue(":NAME", name);
+    query.bindValue(":CATEGORY", category);
+    query.bindValue(":URL", url);
+    query.bindValue(":ICON", icon);
+    query.bindValue(":DATE_MODIFIED", date_modified);
+    query.bindValue(":PODCAST", podcast);
+
+    if (!query.exec())
+    {
+        gContext->m_logger->error(Verbose::GENERAL, QString("DatabaseUtils::addRSSFeed ERROR: %1 - %2").arg(query.lastError().text()).arg(query.executedQuery()));
+        return -1;
+    }
+
+    getMythQMLDatabase().commit();
+
+    return query.lastInsertId().toInt();
+}
+
+void DatabaseUtils::updateRSSFeed(int feedid, const QString &name, const QString &category, const QString &url, const QString &icon, const QString &date_modified, bool podcast)
+{
+    gContext->m_logger->debug(Verbose::DATABASE, QString("DatabaseUtils::updateRSSFeed: feedid is %1, name is: %2, category is: %3, url is: %4, icon is: %5, date_modified is: %6, podcast is: %7")
+                                                     .arg(feedid).arg(name).arg(category).arg(url).arg(icon).arg(date_modified).arg(podcast));
+
+    QSqlQuery query(getMythQMLDatabase());
+    query.prepare("UPDATE rssfeeds SET name = :NAME, category = :CATEGORY, url = :URL, icon = :ICON, date_modified = :DATE_MODIFIED, podcast = :PODCAST "
+                  " WHERE feedid = :FEEDID;");
+    query.bindValue(":NAME", name);
+    query.bindValue(":CATEGORY", category);
+    query.bindValue(":URL", url);
+    query.bindValue(":ICON", icon);
+    query.bindValue(":DATE_MODIFIED", date_modified);
+    query.bindValue(":PODCAST", podcast);
+    query.bindValue(":FEEDID", feedid);
+
+    if (!query.exec())
+    {
+        gContext->m_logger->error(Verbose::GENERAL, QString("DatabaseUtils::updateRSSFeed ERROR: %1 - %2").arg(query.lastError().text()).arg(query.executedQuery()));
+    }
+
+    getMythQMLDatabase().commit();
+}
+
+void DatabaseUtils::deleteRSSFeed(int feedid)
+{
+    gContext->m_logger->debug(Verbose::DATABASE, QString("DatabaseUtils::deleteRSSFeed: feedid is: %1").arg(feedid));
+
+    QSqlQuery query(getMythQMLDatabase());
+    query.prepare("DELETE FROM rssfeeds WHERE feedid = :FEEDID;");
+    query.bindValue(0, feedid);
+    query.exec();
+
+    getMythQMLDatabase().commit();
+}
+
 bool DatabaseUtils::updateMediaItem(const QString &metadata)
 {
     QSqlQuery query(getMythQMLDatabase());
@@ -684,6 +748,21 @@ bool DatabaseUtils::initMythQMLDB(void)
                               ");")))
     {
         gContext->m_logger->error(Verbose::GENERAL, "Context: Failed to create videobookmarks table error - " + q.lastError().text());
+        return false;
+    }
+
+    if (!q.exec(QLatin1String("CREATE TABLE IF NOT EXISTS rssfeeds ("
+                              "feedid INTEGER NOT NULL,"
+                              "name TEXT NOT NULL,"
+                              "category TEXT NOT NULL,"
+                              "url TEXT NOT NULL,"
+                              "icon TEXT NOT NULL,"
+                              "date_modified TEXT NOT NULL,"
+                              "podcast INTEGER default 0,"
+                              "PRIMARY KEY(feedid AUTOINCREMENT)"
+                              ");")))
+    {
+        gContext->m_logger->error(Verbose::GENERAL, "Context: Failed to create rssfeeds table error - " + q.lastError().text());
         return false;
     }
 
